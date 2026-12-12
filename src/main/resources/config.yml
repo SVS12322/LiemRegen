@@ -1,0 +1,74 @@
+# ============================================================
+#  LiemRegen — Block regen theo region
+#  Hỗ trợ: WorldGuard, Multiverse-Core, PlaceholderAPI
+# ============================================================
+
+# Thời gian khôi phục mặc định (giây) khi block không có time riêng
+default-regen-seconds: 60
+
+# Ghi log debug (world load, region match...)
+debug: false
+
+# Block đặt tạm tại vị trí vừa phá trong lúc chờ hồi phục.
+# AIR | COBBLESTONE | BEDROCK | ... (block sẽ được thay bằng BlockData gốc khi hết giờ)
+placeholder-block: AIR
+
+# Với cây trồng (Ageable / Crops): đặt tạm bằng cây cùng loại ở age 0 thay vì block trên
+crop-placeholder-age-0: true
+
+# Chỉ cho phép thu hoạch cây trồng khi đã chín hoàn toàn (age = max)
+# false = cho phép phá cây non (vẫn drop như vanilla)
+only-harvest-when-ripe: true
+
+# Giới hạn số block khôi phục mỗi tick (chống lag khi nhiều block cùng hết giờ)
+max-restores-per-tick: 40
+
+# Giới hạn tổng số block đang chờ. Vượt ngưỡng -> khôi phục ngay block cũ nhất
+max-pending-blocks: 8000
+
+# Lưu block đang chờ ra đĩa khi tắt server (true) hay khôi phục ngay lập tức (false)
+# false = an toàn hơn: mọi block đang chờ được trả về trạng thái gốc ngay khi disable
+restore-on-disable: true
+
+wand:
+  material: GOLDEN_AXE
+  name: '&#47F8FF&l✦ LiemRegen Wand ✦'
+  lore:
+    - '&7Chuột trái: &fchọn điểm A'
+    - '&7Chuột phải: &fchọn điểm B'
+    - '&7Sau đó: &f/lr create <tên>'
+    - '&8Wand tự biến mất sau khi tạo vùng'
+
+# Thông báo (hỗ trợ & màu legacy + &#hex)
+messages:
+  prefix: '&#47F8FF&l[LiemRegen] &r'
+  no-permission: '&cBạn không có quyền làm việc này.'
+  wand-given: '&aĐã nhận wand. Chuột trái = điểm A, chuột phải = điểm B.'
+  wand-pos1: '&aĐiểm A: &f%x%, %y%, %z%'
+  wand-pos2: '&aĐiểm B: &f%x%, %y%, %z%'
+  wand-missing: '&cBạn cần cầm wand của LiemRegen.'
+  need-both-pos: '&cCần chọn cả điểm A và điểm B trước.'
+  region-created: '&aĐã tạo vùng &e%region% &a(%blocks% block tái tạo).'
+  region-exists: '&cVùng &e%region% &cđã tồn tại.'
+  region-deleted: '&aĐã xóa vùng &e%region%.'
+  region-not-found: '&cKhông tìm thấy vùng &e%region%&c.'
+  region-linked: '&aĐã liên kết WorldGuard region &e%wg% &atrong world &e%world%.'
+  wg-not-found: '&cKhông tìm thấy WorldGuard region &e%wg% &ctrong world &e%world%.'
+  wg-unavailable: '&cWorldGuard chưa được cài hoặc chưa bật.'
+  block-added: '&aĐã thêm &e%material% &avào vùng &e%region% &7(thời gian: %time%)'
+  block-removed: '&aĐã xóa &e%material% &akhỏi vùng &e%region%.'
+  block-not-in-region: '&cBlock &e%material% &ckhông có trong vùng &e%region%&c.'
+  time-set: '&aĐặt thời gian &e%material% &atrong &e%region% &athành &f%time%&a.'
+  time-reset: '&aĐã đặt &e%material% &avề thời gian mặc định.'
+  invalid-material: '&cMaterial không hợp lệ: &e%input%'
+  invalid-number: '&cSố giây không hợp lệ: &e%input%'
+  invalid-usage: '&cSai cú pháp. Dùng &e/lr help&c.'
+  not-ripe: '&cCây này chưa chín, chưa thể thu hoạch.'
+  protected-break: '&cBạn không thể phá block ở đây.'
+  protected-place: '&cBạn không thể đặt block ở đây.'
+  protected-interact: '&cBạn không thể làm vậy ở đây.'
+  reloaded: '&aĐã tải lại cấu hình. &7%regions% vùng, %blocks% block đang chờ.'
+  wand-disappeared: '&7Wand đã biến mất.'
+  gui-title: '&#47F8FFVùng: %region%'
+  gui-click-remove: '&cChuột trái: xóa block này'
+  gui-shift-add: '&aShift + chuột phải (cầm item): thêm block đang cầm'

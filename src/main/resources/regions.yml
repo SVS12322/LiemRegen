@@ -1,0 +1,16 @@
+# ============================================================
+#  LiemRegen — dữ liệu vùng tái tạo
+#  File này do plugin tự sinh và tự ghi lại. Có thể sửa tay khi server tắt.
+#
+#  Cấu trúc một vùng:
+#    <id>:
+#      world: tên world (bắt buộc)
+#      type: custom | worldguard
+#      min: {x, y, z}        # góc nhỏ (custom)
+#      max: {x, y, z}        # góc lớn (custom)
+#      wg-region: 'tên_wg'   # chỉ dùng khi type = worldguard
+#      blocks:               # material -> số giây khôi phục (0 = dùng default)
+#        WHEAT: 30
+#        DIAMOND_ORE: 0
+# ============================================================
+regions: {}

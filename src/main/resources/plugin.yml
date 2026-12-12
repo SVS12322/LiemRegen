@@ -1,0 +1,30 @@
+name: LiemRegen
+version: '${project.version}'
+main: vn.liem.liemregen.LiemRegenPlugin
+api-version: '1.20'
+author: Liem
+description: Block regen theo region, tich hop WorldGuard + Multiverse
+
+softdepend:
+  - WorldGuard
+  - WorldEdit
+  - FastAsyncWorldEdit
+  - Multiverse-Core
+  - PlaceholderAPI
+
+commands:
+  liemregen:
+    description: Quan ly LiemRegen
+    aliases: [lr]
+    usage: /lr help
+
+permissions:
+  liemregen.admin:
+    description: Toan quyen quan tri LiemRegen
+    default: op
+  liemregen.use:
+    description: Cho phep nhan wand va dung lenh co ban
+    default: op
+  liemregen.bypass:
+    description: Bo qua bao ve vung (dap/dat block thoai mai)
+    default: op
